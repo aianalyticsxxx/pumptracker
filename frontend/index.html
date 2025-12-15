@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUMP TRACKER // Bonding Scanner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Scanline overlay -->
+    <div class="scanlines"></div>
+
+    <!-- Noise texture -->
+    <div class="noise"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">PUMP<span class="accent">TRACKER</span></span>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse"></span>
+                <span class="status-text">LIVE</span>
+            </div>
+        </div>
+        <div class="header-center">
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-label">TRACKED</span>
+                    <span class="stat-value" id="stat-total">---</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-label">BONDED</span>
+                    <span class="stat-value accent" id="stat-bonded">---</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-label">AVG VOL/24H</span>
+                    <span class="stat-value" id="stat-avg-vol">---</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="notification-toggle" id="notif-toggle" title="Toggle notifications">
+                <span class="notif-icon">🔔</span>
+                <span class="notif-status">OFF</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+        <!-- Tab navigation -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="bonded">
+                <span class="tab-icon">⬡</span>
+                <span class="tab-label">RECENTLY BONDED</span>
+                <span class="tab-count" id="bonded-count">0</span>
+            </button>
+            <button class="tab" data-tab="volume">
+                <span class="tab-icon">▲</span>
+                <span class="tab-label">HIGH VOLUME</span>
+                <span class="tab-count" id="volume-count">0</span>
+            </button>
+            <div class="filter-toggle" id="filter-7d" title="Show tokens with $69K+ market cap from last 7 days">
+                <span class="filter-icon">💎</span>
+                <span class="filter-label">7D $69K+</span>
+                <span class="filter-status">OFF</span>
+            </div>
+        </nav>
+
+        <!-- Token grid -->
+        <div class="token-grid" id="token-grid">
+            <!-- Tokens will be inserted here -->
+            <div class="loading-state">
+                <div class="loader"></div>
+                <span>SCANNING BLOCKCHAIN...</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Token detail modal -->
+    <div class="modal" id="token-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body" id="modal-body">
+                <!-- Token details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/websocket.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
